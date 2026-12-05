@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-func main() {
+func part2() {
 	f, _ := os.Open("input")
 	scanner := bufio.NewScanner(f)
 	edges := map[string][]string{}

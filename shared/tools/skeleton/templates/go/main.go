@@ -7,13 +7,11 @@ import (
 	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
-var (
-	//go:embed test_input.txt
-	input string
-)
+//go:embed test_input.txt
+var input string
 
 func part1(input string) int {
-	lines := aocstrings.Lines(input)
+	_ = aocstrings.Lines(input)
 	return 0
 }
 

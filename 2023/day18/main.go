@@ -13,10 +13,8 @@ import (
 	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
-var (
-	//go:embed input.txt
-	input string
-)
+//go:embed input.txt
+var input string
 
 type inst struct {
 	dir  grid.Index
@@ -41,6 +39,10 @@ func (m *pathMap) AddSegment(start, end grid.Index) {
 	} else {
 		m.hori[start.Y] = append(m.hori[start.Y], []int{min(start.X, end.X), max(start.X, end.X)})
 	}
+}
+
+func (m *pathMap) Contains(p grid.Index) bool {
+	panic("not implemented")
 }
 
 func (m *pathMap) Bounds() (int, int, int, int) {

@@ -16,7 +16,7 @@ func TestExplode(t *testing.T) {
 		},
 	}
 	for _, test := range tests {
-		got, _ := parseTree(test.init)
+		got, _ := parseTree([]byte(test.init))
 		explode(got, 0)
 		if got.String() != test.want {
 			t.Errorf("explode(%s) got %s, want %s", test.init, got, test.want)
@@ -34,7 +34,7 @@ func TestSplit(t *testing.T) {
 		{"[12,13]", "[[6,6],13]"},
 	}
 	for _, test := range tests {
-		got, _ := parseTree(test.init)
+		got, _ := parseTree([]byte(test.init))
 		split(got)
 		if got.String() != test.want {
 			t.Errorf("split(%s) got %s, want %s", test.init, got, test.want)
@@ -43,8 +43,8 @@ func TestSplit(t *testing.T) {
 }
 
 func TestNewTree(t *testing.T) {
-	n1, _ := parseTree("[1,2]")
-	n2, _ := parseTree("[3,4]")
+	n1, _ := parseTree([]byte("[1,2]"))
+	n2, _ := parseTree([]byte("[3,4]"))
 	got := newTree(n1, n2)
 	want := "[[1,2],[3,4]]"
 	if got.String() != want {
@@ -69,8 +69,8 @@ func TestAdd(t *testing.T) {
 		},
 	}
 	for _, test := range tests {
-		n1, _ := parseTree(test.lhs)
-		n2, _ := parseTree(test.rhs)
+		n1, _ := parseTree([]byte(test.lhs))
+		n2, _ := parseTree([]byte(test.rhs))
 		got := addTrees(n1, n2)
 		if got.String() != test.want {
 			t.Errorf("addTrees(%s, %s) got %s, want %s", n1, n2, got, test.want)
@@ -93,7 +93,7 @@ func TestAddList(t *testing.T) {
 	}
 	var trees []*Tree
 	for _, line := range input {
-		tree, _ := parseTree(line)
+		tree, _ := parseTree([]byte(line))
 		trees = append(trees, tree)
 	}
 	got := sumTrees(trees)
@@ -119,7 +119,7 @@ func TestMagnitude(t *testing.T) {
 		},
 	}
 	for _, test := range tests {
-		tree, _ := parseTree(test.tree)
+		tree, _ := parseTree([]byte(test.tree))
 		got := magnitude(tree)
 		if got != test.want {
 			t.Errorf("magnitude(%s) got %d, want %d", tree, got, test.want)
