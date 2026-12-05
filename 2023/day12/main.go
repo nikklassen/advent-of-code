@@ -3,17 +3,14 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
 	"strings"
 
-	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 	"github.com/nikklassen/advent-of-code/shared/utils/memo"
 )
 
-var (
-	//go:embed input.txt
-	input string
-)
+//go:embed input.txt
+var input string
 
 func decrementPattern(pattern string) string {
 	if len(pattern) == 1 || pattern[1] == ',' {
@@ -62,7 +59,7 @@ func init() {
 }
 
 func part1(input string) int {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	var tot int
 	for _, line := range lines {
 		line, pattern, _ := strings.Cut(line, " ")
@@ -72,12 +69,12 @@ func part1(input string) int {
 }
 
 func part2(input string) int {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	var tot int
 	for _, line := range lines {
 		line, pattern, _ := strings.Cut(line, " ")
-		line = strings.Join(aocslices.Repeat(line, 5), "?")
-		pattern = strings.Join(aocslices.Repeat(pattern, 5), ",")
+		line = strings.Join(slices.Repeat([]string{line}, 5), "?")
+		pattern = strings.Join(slices.Repeat([]string{pattern}, 5), ",")
 		tot += countArrangements(line, pattern, false)
 	}
 	return tot

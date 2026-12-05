@@ -20,7 +20,7 @@ type star struct {
 
 func expandStars(g grid.Grid[rune], stars []*star, expansionFactor int) {
 rowLoop:
-	for y := 0; y < len(g); y++ {
+	for y := range g {
 		for x := range g[y] {
 			if g.Get(grid.I(x, y)) == '#' {
 				continue rowLoop

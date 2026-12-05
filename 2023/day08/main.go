@@ -3,17 +3,15 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/utils"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocmath"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
-var (
-	//go:embed input.txt
-	input string
-)
+//go:embed input.txt
+var input string
 
 type dirMap map[string]utils.Tuple[string, string]
 
@@ -33,7 +31,7 @@ func (cl *circularList) Next() rune {
 }
 
 func parseInput(input string) (*circularList, dirMap) {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	cl := &circularList{elems: []rune(lines[0])}
 	dirs := dirMap{}
 	for _, line := range lines[2:] {

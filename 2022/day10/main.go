@@ -7,7 +7,6 @@ import (
 	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/utils"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 //go:embed input.txt
@@ -15,7 +14,7 @@ var input string
 
 func paddedCommands(input string) []string {
 	var commands []string
-	for _, line := range aocstrings.Lines(input) {
+	for line := range strings.Lines(input) {
 		commands = append(commands, "noop")
 		if line != "noop" {
 			commands = append(commands, line)
@@ -48,7 +47,7 @@ func part2(input string) string {
 	commands := paddedCommands(input)
 	sb := &strings.Builder{}
 	x := 1
-	for c := 0; c < 240; c++ {
+	for c := range 240 {
 		line := "noop"
 		if c < len(commands) {
 			line = commands[c]

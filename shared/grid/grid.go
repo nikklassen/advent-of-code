@@ -103,7 +103,7 @@ func (g Grid[T]) Transpose() Grid[T] {
 
 func NewGridSize[T any](cols, rows int) Grid[T] {
 	var g Grid[T]
-	for y := 0; y < rows; y++ {
+	for range rows {
 		g = append(g, make([]T, cols))
 	}
 	return g

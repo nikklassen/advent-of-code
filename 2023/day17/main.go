@@ -3,19 +3,17 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"strings"
 
 	"github.com/beefsack/go-astar"
 	"github.com/nikklassen/advent-of-code/shared/grid"
 	"github.com/nikklassen/advent-of-code/shared/pqueue"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocmath"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
-var (
-	//go:embed input.txt
-	input string
-)
+//go:embed input.txt
+var input string
 
 type node struct {
 	idx       grid.Index
@@ -102,11 +100,9 @@ func (curr part1Node) PathNeighbors() []astar.Pather {
 			g:            curr.g,
 			minRunLength: curr.minRunLength,
 			maxRunLength: curr.maxRunLength,
-			node: node{
-				idx:       n,
-				dir:       dir,
-				runLength: runLength,
-			},
+			idx:          n,
+			dir:          dir,
+			runLength:    runLength,
 		})
 	}
 	return neighbours
@@ -128,7 +124,7 @@ func (curr part1Node) PathEstimatedCost(to astar.Pather) float64 {
 
 func parseGrid(input string) grid.Grid[int] {
 	var g grid.Grid[int]
-	for _, line := range aocstrings.Lines(input) {
+	for line := range strings.Lines(input) {
 		g = append(g, aocslices.Map([]byte(line), func(s byte) int {
 			return int(s - '0')
 		}))
@@ -145,9 +141,7 @@ func part1(input string) int {
 	}, part1Node{
 		g:            &g,
 		maxRunLength: 3,
-		node: node{
-			idx: grid.I(g.LenCols()-1, len(g)-1),
-		},
+		idx:          grid.I(g.LenCols()-1, len(g)-1),
 	})
 	return dist
 }
@@ -159,16 +153,12 @@ func part2(input string) int {
 			g:            &g,
 			minRunLength: 4,
 			maxRunLength: 10,
-			node: node{
-				dir: dir,
-			},
+			dir:          dir,
 		}, part1Node{
 			g:            &g,
 			minRunLength: 4,
 			maxRunLength: 10,
-			node: node{
-				idx: grid.I(g.LenCols()-1, len(g)-1),
-			},
+			idx:          grid.I(g.LenCols()-1, len(g)-1),
 		})
 		if ok {
 			return dist

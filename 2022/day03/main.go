@@ -3,11 +3,12 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
+	"strings"
 	"unicode"
 
 	"github.com/nikklassen/advent-of-code/shared/utils"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 //go:embed input.txt
@@ -32,7 +33,7 @@ func priority(r rune) int {
 func part1(input string) int {
 	return aocslices.Sum(
 		aocslices.Map(
-			aocslices.Map(aocstrings.Lines(input), parseRucksack),
+			aocslices.Map(slices.Collect(strings.Lines(input)), parseRucksack),
 			func(r Rucksack) int {
 				items := map[rune]bool{}
 				for _, i := range r.Item1 {
@@ -51,7 +52,7 @@ func part1(input string) int {
 func part2(input string) int {
 	return aocslices.Sum(
 		aocslices.Map(
-			aocslices.Chunks(aocslices.Map(aocstrings.Lines(input), parseRucksack), 3),
+			aocslices.Chunks(aocslices.Map(slices.Collect(strings.Lines(input)), parseRucksack), 3),
 			func(rs []Rucksack) int {
 				counts := map[rune]int{}
 				for _, r := range rs {

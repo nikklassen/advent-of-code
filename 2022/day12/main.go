@@ -4,16 +4,17 @@ import (
 	_ "embed"
 	"fmt"
 	"math"
+	"slices"
+	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/grid"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 //go:embed input.txt
 var input string
 
 func parseInput(input string) ([][]int, grid.Index, grid.Index) {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	var ret [][]int
 	var start grid.Index
 	var end grid.Index

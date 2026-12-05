@@ -61,7 +61,7 @@ func (m *pathMap) Bounds() (int, int, int, int) {
 
 func makeInsts(input string) []inst {
 	var ret []inst
-	for _, line := range aocstrings.Lines(input) {
+	for line := range strings.Lines(input) {
 		fields := strings.Fields(line)
 		i := inst{}
 		switch fields[0] {
@@ -251,7 +251,7 @@ func findArea(insts []inst) int {
 
 func makeInsts2(input string) []inst {
 	var ret []inst
-	for _, line := range aocstrings.Lines(input) {
+	for line := range strings.Lines(input) {
 		idx := strings.IndexRune(line, '#')
 		line = line[idx+1 : len(line)-1]
 		i := inst{}

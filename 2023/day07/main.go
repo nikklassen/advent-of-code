@@ -9,10 +9,8 @@ import (
 	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
-var (
-	//go:embed input.txt
-	input string
-)
+//go:embed input.txt
+var input string
 
 type handType int
 
@@ -107,7 +105,7 @@ func totalBids(handBids []handBid) int {
 }
 
 func computeTotalPoints(input string, useJokers bool) int {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	var handBids []handBid
 	for _, line := range lines {
 		hand, bid, _ := strings.Cut(line, " ")

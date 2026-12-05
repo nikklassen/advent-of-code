@@ -8,8 +8,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
-
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
+	"strings"
 )
 
 func downloadFile(w http.ResponseWriter, r *http.Request) {
@@ -23,7 +22,7 @@ func downloadFile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	path := r.URL.Query().Get("path")
-	reqURL, isInput := aocstrings.TryTrimSuffix(path, "/input")
+	reqURL, isInput := strings.CutSuffix(path, "/input")
 	var year, day int
 	if _, err := fmt.Sscanf(reqURL, "https://adventofcode.com/%d/day/%d", &year, &day); err != nil {
 		fmt.Fprintln(os.Stderr, "Failed to extract day/year:", err.Error())

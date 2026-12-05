@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/grid"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
@@ -56,7 +57,7 @@ func roll(g grid.Grid[rune], dir grid.Index) {
 func load(g grid.Grid[rune]) int {
 	var load int
 	for col := 0; col < g.LenCols(); col++ {
-		for row := 0; row < len(g); row++ {
+		for row := range g {
 			if g.Get(grid.I(col, row)) != 'O' {
 				continue
 			}
@@ -73,11 +74,11 @@ func part1(input string) int {
 }
 
 func marshalGrid(g grid.Grid[rune]) string {
-	var ret string
+	var ret strings.Builder
 	for _, line := range g {
-		ret += string(line)
+		ret.WriteString(string(line))
 	}
-	return ret
+	return ret.String()
 }
 
 func part2(input string) int {

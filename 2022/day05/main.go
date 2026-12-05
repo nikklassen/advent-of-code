@@ -3,9 +3,9 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/utils"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 //go:embed input.txt
@@ -73,7 +73,7 @@ func tops(stacks [][]byte) string {
 
 func part1(input string) string {
 	p := &inputParser{}
-	for _, line := range aocstrings.Lines(input) {
+	for line := range strings.Lines(input) {
 		p.Parse(line)
 	}
 	for _, m := range p.moves {
@@ -86,7 +86,7 @@ func part1(input string) string {
 
 func part2(input string) string {
 	p := &inputParser{}
-	for _, line := range aocstrings.Lines(input) {
+	for line := range strings.Lines(input) {
 		p.Parse(line)
 	}
 	for _, m := range p.moves {

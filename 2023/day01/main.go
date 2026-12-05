@@ -7,7 +7,6 @@ import (
 	"unicode"
 
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 var (
@@ -50,7 +49,7 @@ func findDigit(line string, reverse, useWords bool) int {
 
 func extractValues(input string, useWords bool) []int {
 	var ret []int
-	for _, line := range aocstrings.Lines(input) {
+	for line := range strings.Lines(input) {
 		first := findDigit(line, false, useWords)
 		last := findDigit(line, true, useWords)
 		ret = append(ret, first*10+last)

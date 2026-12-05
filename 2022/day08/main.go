@@ -3,9 +3,10 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
+	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 //go:embed input.txt
@@ -17,7 +18,7 @@ func isVisible(trees [][]int, i, j int) bool {
 	}
 	t := trees[i][j]
 	visible := true
-	for k := 0; k < j; k++ {
+	for k := range j {
 		if trees[i][k] >= t {
 			visible = false
 			break
@@ -37,7 +38,7 @@ func isVisible(trees [][]int, i, j int) bool {
 		return true
 	}
 	visible = true
-	for k := 0; k < i; k++ {
+	for k := range i {
 		if trees[k][j] >= t {
 			visible = false
 			break
@@ -57,7 +58,7 @@ func isVisible(trees [][]int, i, j int) bool {
 }
 
 func parseTreeGrid(input string) [][]int {
-	return aocslices.Map(aocstrings.Lines(input), func(s string) []int {
+	return aocslices.Map(slices.Collect(strings.Lines(input)), func(s string) []int {
 		return aocslices.Map([]byte(s), func(c byte) int {
 			return int(c) - '0'
 		})
@@ -68,7 +69,7 @@ func part1(input string) int {
 	trees := parseTreeGrid(input)
 
 	visible := 0
-	for i := 0; i < len(trees); i++ {
+	for i := range trees {
 		for j := 0; j < len(trees[i]); j++ {
 			if isVisible(trees, i, j) {
 				visible++
@@ -120,7 +121,7 @@ func part2(input string) int {
 	trees := parseTreeGrid(input)
 
 	bestScore := 0
-	for i := 0; i < len(trees); i++ {
+	for i := range trees {
 		for j := 0; j < len(trees[i]); j++ {
 			score := calculateScenicScore(trees, i, j)
 			if score > bestScore {

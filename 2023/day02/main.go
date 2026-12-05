@@ -22,10 +22,10 @@ var (
 func findPossibleGames(input string) []int {
 	var ret []int
 outer:
-	for _, line := range aocstrings.Lines(input) {
+	for line := range strings.Lines(input) {
 		game, sets, _ := strings.Cut(line, ": ")
-		for _, set := range strings.Split(sets, "; ") {
-			for _, balls := range strings.Split(set, ", ") {
+		for set := range strings.SplitSeq(sets, "; ") {
+			for balls := range strings.SplitSeq(set, ", ") {
 				count, colour, _ := strings.Cut(balls, " ")
 				if aocstrings.MustAtoi(count) > ballCount[colour] {
 					continue outer
@@ -43,11 +43,11 @@ func part1(input string) int {
 
 func minimumSetPowers(input string) []int {
 	var ret []int
-	for _, line := range aocstrings.Lines(input) {
+	for line := range strings.Lines(input) {
 		minBalls := map[string]int{}
 		_, sets, _ := strings.Cut(line, ": ")
-		for _, set := range strings.Split(sets, "; ") {
-			for _, balls := range strings.Split(set, ", ") {
+		for set := range strings.SplitSeq(sets, "; ") {
+			for balls := range strings.SplitSeq(set, ", ") {
 				count, colour, _ := strings.Cut(balls, " ")
 				minBalls[colour] = max(minBalls[colour], aocstrings.MustAtoi(count))
 			}

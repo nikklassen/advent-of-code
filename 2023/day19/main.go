@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/utils"
+	"github.com/nikklassen/advent-of-code/shared/utils/aociter"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocmaps"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
@@ -79,9 +80,10 @@ func runWorkflow(p part, wm map[string]workflow) bool {
 		var next string
 		for _, r := range curr.rules {
 			if ok := r.test(p); ok {
-				if r.dest == "R" {
+				switch r.dest {
+				case "R":
 					return false
-				} else if r.dest == "A" {
+				case "A":
 					return true
 				}
 				next = r.dest
@@ -97,12 +99,12 @@ func runWorkflow(p part, wm map[string]workflow) bool {
 
 func part1(input string) int {
 	paras := aocstrings.Paragraphs(input)
-	workflows := aocslices.Map(aocstrings.Lines(paras[0]), parseWorkflow)
-	workflowMap := aocmaps.FromSliceFunc(workflows, func(w workflow) string {
+	workflows := aociter.Map(strings.Lines(paras[0]), parseWorkflow)
+	workflowMap := aocmaps.FromIterFunc(workflows, func(w workflow) string {
 		return w.label
 	})
 	var parts []part
-	for _, line := range aocstrings.Lines(paras[1]) {
+	for line := range strings.Lines(paras[1]) {
 		attrs := strings.Split(line[1:len(line)-1], ",")
 		p := part{}
 		for _, attr := range attrs {
@@ -140,14 +142,6 @@ func flip(r rule) rule {
 	return rule{r.category, utils.Range{Start: 1, End: r.values.Start}, r.dest}
 }
 
-func merge(a, b rule) (rule, bool) {
-	values := a.values.Intersect(b.values)
-	if values == (utils.Range{}) {
-		return rule{}, false
-	}
-	return rule{a.category, values, ""}, true
-}
-
 func mergeAll(rules []rule) partCondition {
 	existing := partCondition{}
 	for _, r := range rules {
@@ -159,21 +153,6 @@ func mergeAll(rules []rule) partCondition {
 		existing[r.category] = merged
 	}
 	return existing
-}
-
-func unionAll(all []partCondition) partCondition {
-	ret := partCondition{}
-	for _, m := range all {
-		for _, k := range allAttrs {
-			_, ok := m[k]
-			_, existing := ret[k]
-			if !ok && !existing {
-				continue
-			}
-			ret[k] = ret[k].Union(m[k])
-		}
-	}
-	return ret
 }
 
 func findAllAccepted(wm map[string]workflow, curr string, path []rule) []partCondition {
@@ -417,8 +396,8 @@ func countAll(attrs []string, ms []partCondition) int {
 
 func part2(input string) int {
 	paras := aocstrings.Paragraphs(input)
-	workflows := aocslices.Map(aocstrings.Lines(paras[0]), parseWorkflow)
-	workflowMap := aocmaps.FromSliceFunc(workflows, func(w workflow) string {
+	workflows := aociter.Map(strings.Lines(paras[0]), parseWorkflow)
+	workflowMap := aocmaps.FromIterFunc(workflows, func(w workflow) string {
 		return w.label
 	})
 	all := findAllAccepted(workflowMap, "in", nil)

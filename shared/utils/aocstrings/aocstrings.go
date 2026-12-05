@@ -1,3 +1,4 @@
+// Package aocstrings contains string utility functions to build on strings.
 package aocstrings
 
 import (
@@ -7,27 +8,12 @@ import (
 	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/utils"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
+	"github.com/nikklassen/advent-of-code/shared/utils/aociter"
 )
 
-// Lines of the string.
-func Lines(input string) []string {
-	return strings.Split(strings.TrimSpace(input), "\n")
-}
-
-// Paragrahs of the string.
+// Paragraphs of the string.
 func Paragraphs(input string) []string {
 	return strings.Split(strings.TrimSpace(input), "\n\n")
-}
-
-func TryTrimPrefix(s string, prefix string) (string, bool) {
-	s2 := strings.TrimPrefix(s, prefix)
-	return s2, s2 != s
-}
-
-func TryTrimSuffix(s string, suffix string) (string, bool) {
-	s2 := strings.TrimSuffix(s, suffix)
-	return s2, s2 != s
 }
 
 func Reverse(s string) string {
@@ -42,14 +28,14 @@ func MustAtoi(s string) int {
 
 func RuneGrid(s string) [][]rune {
 	var grid [][]rune
-	for _, row := range Lines(s) {
+	for row := range strings.Lines(s) {
 		grid = append(grid, []rune(row))
 	}
 	return grid
 }
 
 func SpaceSeparatedInts(s string) []int {
-	return aocslices.Map(strings.Fields(s), MustAtoi)
+	return slices.Collect(aociter.Map(strings.FieldsSeq(s), MustAtoi))
 }
 
 // Set rune `i` of string `s` to `r`.

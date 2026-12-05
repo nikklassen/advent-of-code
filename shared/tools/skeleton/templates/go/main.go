@@ -3,15 +3,14 @@ package main
 import (
 	_ "embed"
 	"fmt"
-
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
+	"strings"
 )
 
 //go:embed test_input.txt
 var input string
 
 func part1(input string) int {
-	_ = aocstrings.Lines(input)
+	_ = strings.Lines(input)
 	return 0
 }
 

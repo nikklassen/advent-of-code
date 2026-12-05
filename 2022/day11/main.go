@@ -3,12 +3,12 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/utils"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 //go:embed input.txt
@@ -42,7 +42,7 @@ func parseMonkey(lines []string) *monkey {
 	m := &monkey{}
 	utils.Must(fmt.Sscanf(lines[0], "Monkey %d:", &m.num))
 	startingLine := strings.TrimPrefix(lines[1], "  Starting items: ")
-	for _, item := range strings.Split(startingLine, ", ") {
+	for item := range strings.SplitSeq(startingLine, ", ") {
 		m.items = append(m.items, utils.Must(strconv.Atoi(item)))
 	}
 	utils.Must(fmt.Sscanf(lines[2], "  Operation: new = old %s %s", &m.op.op, &m.op.value))
@@ -53,7 +53,7 @@ func parseMonkey(lines []string) *monkey {
 }
 
 func parseInput(input string) []*monkey {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	var monkeys []*monkey
 	for i := 0; i < len(lines); i += 7 {
 		monkeys = append(monkeys, parseMonkey(lines[i:i+6]))
@@ -88,7 +88,7 @@ func evaluateRounds(monkeys []*monkey, rounds int, relief bool) []int {
 		lcm *= m.test.divisor
 	}
 	counters := make([]int, len(monkeys))
-	for r := 0; r < rounds; r++ {
+	for range rounds {
 		for i, monkey := range monkeys {
 			for _, item := range monkey.items {
 				counters[i]++

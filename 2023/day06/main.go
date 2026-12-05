@@ -4,16 +4,15 @@ import (
 	_ "embed"
 	"fmt"
 	"math"
+	"slices"
 	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
-var (
-	//go:embed input.txt
-	input string
-)
+//go:embed input.txt
+var input string
 
 func winningTimes(time, distance int) int {
 	a := -1.0
@@ -27,11 +26,11 @@ func winningTimes(time, distance int) int {
 }
 
 func computeWins(input string) int {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	times := aocstrings.SpaceSeparatedInts(strings.TrimSpace(strings.TrimPrefix(lines[0], "Time:")))
 	dists := aocstrings.SpaceSeparatedInts(strings.TrimSpace(strings.TrimPrefix(lines[1], "Distance:")))
 	var winOptions []int
-	for i := 0; i < len(times); i++ {
+	for i := range times {
 		count := winningTimes(times[i], dists[i])
 		winOptions = append(winOptions, count)
 	}
@@ -43,7 +42,7 @@ func part1(input string) int {
 }
 
 func part2(input string) int {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	times := aocstrings.MustAtoi(strings.ReplaceAll(strings.TrimPrefix(lines[0], "Time:"), " ", ""))
 	dists := aocstrings.MustAtoi(strings.ReplaceAll(strings.TrimPrefix(lines[1], "Distance:"), " ", ""))
 	return winningTimes(times, dists)

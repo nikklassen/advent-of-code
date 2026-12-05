@@ -4,24 +4,21 @@ import (
 	_ "embed"
 	"fmt"
 	"strconv"
+	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/utils"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
+
 	"golang.org/x/exp/slices"
 )
 
 //go:embed input.txt
 var input string
 
-func noop(line string) string {
-	return line
-}
-
 func computeSumsAsc(input string) []int {
 	var sums []int
 	var sum int
-	for _, line := range aocstrings.Lines(input) {
+	for line := range strings.Lines(input) {
 		if line == "" {
 			sums = append(sums, sum)
 			sum = 0

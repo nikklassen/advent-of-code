@@ -3,10 +3,11 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
 	"strings"
 
+	"github.com/nikklassen/advent-of-code/shared/utils/aociter"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 //go:embed input.txt
@@ -74,7 +75,7 @@ func score(opponent, player RPS) int {
 }
 
 func part1(input string) int {
-	return aocslices.Sum(aocslices.Map(aocstrings.Lines(input), func(line string) int {
+	return aocslices.Sum(slices.Collect(aociter.Map(strings.Lines(input), func(line string) int {
 		g := parseGame(line)
 		var player RPS
 		switch g.col2 {
@@ -86,11 +87,11 @@ func part1(input string) int {
 			player = Scissors
 		}
 		return score(g.opponent, player)
-	}))
+	})))
 }
 
 func part2(input string) int {
-	return aocslices.Sum(aocslices.Map(aocstrings.Lines(input), func(line string) int {
+	return aocslices.Sum(slices.Collect(aociter.Map(strings.Lines(input), func(line string) int {
 		g := parseGame(line)
 		var player RPS
 		switch g.col2 {
@@ -126,7 +127,7 @@ func part2(input string) int {
 			}
 		}
 		return score(g.opponent, player)
-	}))
+	})))
 }
 
 func main() {

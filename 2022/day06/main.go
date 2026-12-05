@@ -15,7 +15,7 @@ const (
 var input string
 
 func startOfPacket(cs []byte) bool {
-	for i := 0; i < len(cs); i++ {
+	for i := range cs {
 		for j := i + 1; j < len(cs); j++ {
 			if cs[i] == cs[j] {
 				return false

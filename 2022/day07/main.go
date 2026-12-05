@@ -3,11 +3,11 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 //go:embed input.txt
@@ -41,13 +41,13 @@ func cd(d *directory, path string) *directory {
 
 func buildDir(dir *directory, lines []string) int {
 	n := 0
-	for i := 0; i < len(lines); i++ {
+	for i := range lines {
 		s := lines[i]
 		if s[0] == '$' {
 			break
 		}
 		n++
-		if path, ok := aocstrings.TryTrimPrefix(s, "dir "); ok {
+		if path, ok := strings.CutPrefix(s, "dir "); ok {
 			sd := &directory{
 				name:   path,
 				parent: dir,
@@ -105,11 +105,11 @@ func print(dir *directory, level int) {
 func newFS(input string) *directory {
 	root := &directory{name: "/"}
 	dir := root
-	lines := aocstrings.Lines(input)[1:]
+	lines := slices.Collect(strings.Lines(input))[1:]
 	i := 0
 	for ; i < len(lines); i++ {
 		s := lines[i]
-		if path, ok := aocstrings.TryTrimPrefix(s, "$ cd "); ok {
+		if path, ok := strings.CutPrefix(s, "$ cd "); ok {
 			dir = cd(dir, path)
 			continue
 		}

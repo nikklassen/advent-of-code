@@ -3,13 +3,13 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/grid"
 	"github.com/nikklassen/advent-of-code/shared/utils"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocmath"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 type dir int
@@ -66,7 +66,7 @@ func moveKnot(head, tail grid.Index) grid.Index {
 func moveRope(input string, length int) int {
 	rope := make([]grid.Index, length)
 	visited := map[grid.Index]bool{rope[length-1]: true}
-	for _, s := range aocstrings.Lines(input) {
+	for s := range strings.Lines(input) {
 		dirString, dist, _ := strings.Cut(s, " ")
 		var d dir
 		switch dirString {
@@ -81,7 +81,7 @@ func moveRope(input string, length int) int {
 		}
 		count := utils.Must(strconv.Atoi(dist))
 
-		for i := 0; i < count; i++ {
+		for range count {
 			rope[0] = rope[0].Add(dirMap[d])
 			for i := 1; i < length; i++ {
 				newKnot := moveKnot(rope[i-1], rope[i])
@@ -119,16 +119,16 @@ func printRope(rope []grid.Index) {
 			}
 		}
 	}
-	for i := len(rope) - 1; i >= 0; i-- {
-		k := rope[i]
+	for i, k := range slices.Backward(rope) {
+
 		if i == 0 {
 			grid[k.Y-(minY-1)][k.X-(minX-1)] = 'H'
 		} else {
 			grid[k.Y-(minY-1)][k.X-(minX-1)] = byte(i) + '0'
 		}
 	}
-	for i := len(grid) - 1; i >= 0; i-- {
-		fmt.Println(string(grid[i]))
+	for _, g := range slices.Backward(grid) {
+		fmt.Println(string(g))
 	}
 }
 

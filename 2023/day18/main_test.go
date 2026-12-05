@@ -1,11 +1,11 @@
 package main
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/nikklassen/advent-of-code/shared/grid"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 func TestContains(t *testing.T) {
@@ -288,7 +288,7 @@ U 6`,
 				t.Fatalf("part1 got %d, want %d", got, test.want)
 			}
 			newInput := ""
-			for _, line := range aocstrings.Lines(test.input) {
+			for line := range strings.Lines(test.input) {
 				if line[0] == 'R' {
 					newInput += "L " + line[2:]
 				} else if line[0] == 'L' {

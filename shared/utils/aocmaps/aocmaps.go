@@ -1,4 +1,10 @@
+// Package aocmaps provides utility functions that build on maps.
 package aocmaps
+
+import (
+	"iter"
+	"slices"
+)
 
 func Pop[M ~map[K]V, K comparable, V any](m M) (K, V, M) {
 	var k K
@@ -33,9 +39,15 @@ func Difference[M ~map[K]V, K, V comparable](a, b M) M {
 	return ret
 }
 
+// FromSliceFunc creates a map from a slice, using the provided key function to generate keys.
 func FromSliceFunc[S ~[]V, K comparable, V any](s S, key func(V) K) map[K]V {
+	return FromIterFunc(slices.Values(s), key)
+}
+
+// FromIterFunc creates a map from an iterator, using the provided key function to generate keys.
+func FromIterFunc[S iter.Seq[V], K comparable, V any](s S, key func(V) K) map[K]V {
 	ret := map[K]V{}
-	for _, e := range s {
+	for e := range s {
 		ret[key(e)] = e
 	}
 	return ret

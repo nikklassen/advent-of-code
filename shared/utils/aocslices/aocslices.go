@@ -1,14 +1,7 @@
+// Package aocslices provides utility functions that build on slices for working with slices in Go.
 package aocslices
 
 import "golang.org/x/exp/constraints"
-
-func Repeat[E any](e E, n int) []E {
-	s := make([]E, n)
-	for i := 0; i < n; i++ {
-		s[i] = e
-	}
-	return s
-}
 
 func FilterInplace[S ~[]E, E any](s S, f func(E) bool) []E {
 	var i int
@@ -62,10 +55,7 @@ func Filter[S ~[]E, E any](s []E, f func(E) bool) []E {
 func Chunks[S ~[]E, E any](s S, n int) []S {
 	var ret []S
 	for i := 0; i < len(s); i += n {
-		end := i + n
-		if end > len(s) {
-			end = len(s)
-		}
+		end := min(i+n, len(s))
 		ret = append(ret, s[i:end])
 	}
 	return ret

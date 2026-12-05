@@ -57,7 +57,7 @@ func part2(input string) int {
 	boxes := make([][]lens, 256)
 	for _, inst := range insts {
 		var h int
-		if label, ok := aocstrings.TryTrimSuffix(inst, "-"); ok {
+		if label, ok := strings.CutSuffix(inst, "-"); ok {
 			h = hash(label)
 			boxes[h] = removeLabel(boxes[h], label)
 		} else {

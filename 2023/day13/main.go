@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"fmt"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/grid"
@@ -13,10 +14,8 @@ import (
 	"golang.org/x/exp/maps"
 )
 
-var (
-	//go:embed input.txt
-	input string
-)
+//go:embed input.txt
+var input string
 
 func findVertLOR(lines []string) map[int]bool {
 	ret := map[int]bool{}
@@ -51,30 +50,16 @@ type lor struct {
 	vert, hor map[int]bool
 }
 
-func (lor lor) String() string {
-	return fmt.Sprintf("vert: %v, hor: %v", lor.vert, lor.hor)
+func (l lor) String() string {
+	return fmt.Sprintf("vert: %v, hor: %v", l.vert, l.hor)
 }
 
-func (lor lor) value() int {
-	return aocslices.Sum(maps.Keys(lor.vert)) + 100*aocslices.Sum(maps.Keys(lor.hor))
+func (l lor) value() int {
+	return aocslices.Sum(maps.Keys(l.vert)) + 100*aocslices.Sum(maps.Keys(l.hor))
 }
 
-func (lor lor) equals(other lor) bool {
-	return aocmaps.Equals(lor.vert, other.vert) && aocmaps.Equals(lor.hor, other.hor)
-}
-
-func minus(a, b []int) []int {
-	var ret []int
-outer:
-	for _, x := range a {
-		for _, y := range b {
-			if x == y {
-				continue outer
-			}
-		}
-		ret = append(ret, x)
-	}
-	return ret
+func (l lor) equals(other lor) bool {
+	return aocmaps.Equals(l.vert, other.vert) && aocmaps.Equals(l.hor, other.hor)
 }
 
 func (l lor) difference(other lor) lor {
@@ -84,8 +69,8 @@ func (l lor) difference(other lor) lor {
 	}
 }
 
-func (lor lor) valid() bool {
-	return len(lor.vert) > 0 || len(lor.hor) > 0
+func (l lor) valid() bool {
+	return len(l.vert) > 0 || len(l.hor) > 0
 }
 
 func findLOR(lines []string) lor {
@@ -96,7 +81,9 @@ func findLOR(lines []string) lor {
 }
 
 func do(input string, hasSmudges bool) int {
-	chunks := aocslices.Map(aocstrings.Paragraphs(input), aocstrings.Lines)
+	chunks := aocslices.Map(aocstrings.Paragraphs(input), func(s string) []string {
+		return slices.Collect(strings.Lines(s))
+	})
 	var tot int
 	for i, chunk := range chunks {
 		lor := findLOR(chunk)

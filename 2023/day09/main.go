@@ -3,15 +3,16 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
+	"strings"
 
+	"github.com/nikklassen/advent-of-code/shared/utils/aociter"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
-var (
-	//go:embed input.txt
-	input string
-)
+//go:embed input.txt
+var input string
 
 func getNextNumber(seq []int, start bool) int {
 	var boundaryNums []int
@@ -43,10 +44,10 @@ func getNextNumber(seq []int, start bool) int {
 }
 
 func sumBoundaryNumbers(input string, start bool) int {
-	seqs := aocslices.Map(aocstrings.Lines(input), aocstrings.SpaceSeparatedInts)
-	return aocslices.Sum(aocslices.Map(seqs, func(seq []int) int {
+	seqs := aociter.Map(strings.Lines(input), aocstrings.SpaceSeparatedInts)
+	return aocslices.Sum(slices.Collect(aociter.Map(seqs, func(seq []int) int {
 		return getNextNumber(seq, start)
-	}))
+	})))
 }
 
 func part1(input string) int {

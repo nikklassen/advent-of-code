@@ -9,10 +9,8 @@ import (
 	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
-var (
-	//go:embed input.txt
-	input string
-)
+//go:embed input.txt
+var input string
 
 type span struct {
 	start, length int
@@ -79,7 +77,7 @@ func mapSpanByRangeMap(rm *rangeMap, in span) []span {
 }
 
 func parseInput(input string) ([]int, []*rangeMap) {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	var almanacMaps []*rangeMap
 	i := 2
 	for i < len(lines) {

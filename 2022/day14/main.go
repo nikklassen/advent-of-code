@@ -3,13 +3,13 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/nikklassen/advent-of-code/shared/grid"
 	"github.com/nikklassen/advent-of-code/shared/utils"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocmath"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 )
 
 //go:embed input.txt
@@ -61,7 +61,7 @@ func fillRockMap(rocks [][]grid.Index) map[grid.Index]bool {
 }
 
 func dropGrains(input string, hasFloor bool) int {
-	rocks := aocslices.Map(aocstrings.Lines(input), parseRock)
+	rocks := aocslices.Map(slices.Collect(strings.Lines(input)), parseRock)
 	abyss := findAbyss(rocks)
 	rockMap := fillRockMap(rocks)
 	floor := abyss + 2

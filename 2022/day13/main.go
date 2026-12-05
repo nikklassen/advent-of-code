@@ -3,13 +3,12 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
 
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
-	"golang.org/x/exp/slices"
 )
 
 //go:embed input.txt
@@ -128,7 +127,7 @@ func parsePacket(input string) *listSegment {
 }
 
 func part1(input string) int {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	c := 0
 	for i := 0; i < len(lines); i += 3 {
 		p0 := parsePacket(lines[i])
@@ -142,7 +141,7 @@ func part1(input string) int {
 }
 
 func part2(input string) int {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	decode1 := &listSegment{values: []segment{&listSegment{values: []segment{&intSegment{i: 2}}}}}
 	decode2 := &listSegment{values: []segment{&listSegment{values: []segment{&intSegment{i: 6}}}}}
 	packets := []segment{decode1, decode2}

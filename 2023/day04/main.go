@@ -39,7 +39,7 @@ func matches(line string) int {
 
 func countPoints(input string) []int {
 	var points []int
-	for _, line := range aocstrings.Lines(input) {
+	for line := range strings.Lines(input) {
 		matches := matches(line)
 		if matches > 0 {
 			points = append(points, 1<<(matches-1))
@@ -53,14 +53,14 @@ func part1(input string) int {
 }
 
 func countCopies(input string) []int {
-	lines := aocstrings.Lines(input)
+	lines := slices.Collect(strings.Lines(input))
 	copies := make([]int, len(lines))
-	for i := 0; i < len(copies); i++ {
+	for i := range copies {
 		copies[i] = 1
 	}
-	for i := 0; i < len(lines); i++ {
+	for i := range lines {
 		matches := matches(lines[i])
-		for j := 0; j < matches; j++ {
+		for j := range matches {
 			copies[i+j+1] += copies[i]
 		}
 	}
