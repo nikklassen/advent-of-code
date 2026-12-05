@@ -12,8 +12,10 @@ import (
 //go:embed input.txt
 var input string
 
-type Range utils.Tuple[int, int]
-type Assignments utils.Tuple[Range, Range]
+type (
+	Range       utils.Tuple[int, int]
+	Assignments utils.Tuple[Range, Range]
+)
 
 func parseAssignment(line string) Assignments {
 	a := Assignments{}
