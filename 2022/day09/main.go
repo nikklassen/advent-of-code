@@ -103,10 +103,10 @@ func part1(input string) int {
 func printRope(rope []grid.Index) {
 	maxX, minX, maxY, minY := 0, 0, 0, 0
 	for _, k := range rope {
-		maxX = aocmath.Max(maxX, k.X)
-		minX = aocmath.Min(minX, k.X)
-		maxY = aocmath.Max(maxY, k.Y)
-		minY = aocmath.Min(minY, k.Y)
+		maxX = max(maxX, k.X)
+		minX = min(minX, k.X)
+		maxY = max(maxY, k.Y)
+		minY = min(minY, k.Y)
 	}
 	var grid [][]byte
 	for y := minY - 1; y < maxY+2; y++ {
@@ -120,7 +120,6 @@ func printRope(rope []grid.Index) {
 		}
 	}
 	for i, k := range slices.Backward(rope) {
-
 		if i == 0 {
 			grid[k.Y-(minY-1)][k.X-(minX-1)] = 'H'
 		} else {

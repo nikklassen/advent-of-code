@@ -1,10 +1,14 @@
 package utils
 
 import (
+	"fmt"
+	"os"
 	"slices"
 
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
 )
+
+var useDebug = os.Getenv("DEBUG") == "1"
 
 type Tuple[T1, T2 any] struct {
 	Item1 T1
@@ -125,4 +129,11 @@ func (rs RangeSet) Difference(other RangeSet) RangeSet {
 		ret = newRet
 	}
 	return ret
+}
+
+func Debug(format string, args ...any) {
+	if !useDebug {
+		return
+	}
+	fmt.Printf(format, args...)
 }

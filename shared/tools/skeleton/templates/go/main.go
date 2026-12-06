@@ -10,7 +10,10 @@ import (
 var input string
 
 func part1(input string) int {
-	_ = strings.Lines(input)
+	for line := range strings.Lines(input) {
+		line = strings.TrimSpace(line)
+		_ = line
+	}
 	return 0
 }
 

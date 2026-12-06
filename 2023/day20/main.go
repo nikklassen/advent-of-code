@@ -8,7 +8,6 @@ import (
 
 	"github.com/nikklassen/advent-of-code/shared/utils/aocmath"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocstrings"
 	"golang.org/x/exp/maps"
 	"golang.org/x/text/language"
 	"golang.org/x/text/message"
@@ -92,10 +91,9 @@ type broadcaster struct {
 }
 
 func parseModules(input string) (*broadcaster, map[string]module) {
-	lines := aocstrings.Lines(input)
 	var b *broadcaster
 	ret := map[string]module{}
-	for _, l := range lines {
+	for l := range strings.Lines(input) {
 		label, outputStr, _ := strings.Cut(l[1:], " -> ")
 		bm := baseModule{
 			label:   label,
@@ -147,7 +145,7 @@ func part1(input string) int {
 	initial := slices.Clone(pendingSignals)
 	low := 0
 	high := 0
-	for i := 0; i < 1000; i++ {
+	for range 1000 {
 		pendingSignals = slices.Clone(initial)
 		low += len(pendingSignals) + 1
 		for len(pendingSignals) > 0 {

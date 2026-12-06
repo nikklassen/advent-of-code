@@ -8,7 +8,6 @@ import (
 
 	"github.com/nikklassen/advent-of-code/shared/grid"
 	"github.com/nikklassen/advent-of-code/shared/utils"
-	"github.com/nikklassen/advent-of-code/shared/utils/aocmath"
 	"github.com/nikklassen/advent-of-code/shared/utils/aocslices"
 )
 
@@ -45,13 +44,13 @@ func fillRockMap(rocks [][]grid.Index) map[grid.Index]bool {
 			r0 := rock[i-1]
 			r1 := rock[i]
 			if r0.X == r1.X {
-				min, max := aocmath.Min(r0.Y, r1.Y), aocmath.Max(r0.Y, r1.Y)
-				for j := min; j <= max; j++ {
+				minY, maxY := min(r0.Y, r1.Y), max(r0.Y, r1.Y)
+				for j := minY; j <= maxY; j++ {
 					m[grid.Index{X: r0.X, Y: j}] = true
 				}
 			} else {
-				min, max := aocmath.Min(r0.X, r1.X), aocmath.Max(r0.X, r1.X)
-				for j := min; j <= max; j++ {
+				minX, maxX := min(r0.X, r1.X), max(r0.X, r1.X)
+				for j := minX; j <= maxX; j++ {
 					m[grid.Index{X: j, Y: r0.Y}] = true
 				}
 			}
