@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"charm.land/lipgloss/v2"
 	"github.com/nikklassen/advent-of-code/shared/utils"
 	"github.com/nikklassen/advent-of-code/shared/utils/aociter"
 )
@@ -58,6 +59,26 @@ func PadLeft(s string, n int, c rune) string {
 func PadRight(s string, n int, c rune) string {
 	if len(s) < n {
 		s += strings.Repeat(string(c), n-len(s))
+	}
+	return s
+}
+
+type ColourSpan struct {
+	Start, Length int
+	Colour        lipgloss.ANSIColor
+	Background    bool
+}
+
+// Colourize the string with the provided spans. Doesn't support overlapping spans.
+func Colourize(s string, spans ...ColourSpan) string {
+	for _, span := range spans {
+		style := lipgloss.NewStyle()
+		if span.Background {
+			style = style.Background(span.Colour)
+		} else {
+			style = style.Foreground(span.Colour)
+		}
+		s = s[:span.Start] + style.Render(s[span.Start:span.Start+span.Length]) + s[span.Start+span.Length:]
 	}
 	return s
 }
